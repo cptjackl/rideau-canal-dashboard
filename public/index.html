@@ -12,35 +12,42 @@
     <h1>Rideau Canal Dashboard Sensor Dashboard</h1>
   </header>
 
-  <main class="container-fluid">
-    <section id="locations" class="row g-3" aria-label="Sensor locations">
-      <article class="location col-12 col-md-4 card" id="dows-lake" aria-label="Dow's Lake sensor">
-        <h2 class="card-title">Dow's Lake</h2>
-        <div class="summary card-body h-100 shadow-sm">
+  <main class="container">
+    
+    <section id="locations" aria-label="Sensor locations">
+        <h2>Sensor Locations</h2>
+        <div class="row g-3">
+        <article class="location col-12 col-md-4 card" id="dows-lake" aria-label="Dow's Lake sensor">
+            <h3 class="card-title">Dow's Lake</h3>
+            <span class="badge rounded-pill bg-success">Status</span>
+            <div class="summary card-body h-100 ">
+            </div>
+        </article>
+        <article class="location col-12 col-md-4 card" id="fifth-avenue" aria-label="Fifth Avenue sensor">
+            <h3 class="card-title">Fifth Avenue</h3>
+            <span class="badge rounded-pill bg-success">Status</span>
+            <div class="summary card-body h-100">
+            </div>
+        </article>
+        <article class="location col-12 col-md-4 card" id="nac" aria-label="NAC sensor">
+            <h3 class="card-title">NAC</h3>
+            <span class="badge rounded-pill bg-success">Status</span>
+            <div class="summary card-body h-100 ">
+            </div>
+        </article>
         </div>
-      </article>
-      <article class="location col-12 col-md-4 card" id="fifth-avenue" aria-label="Fifth Avenue sensor">
-        <h2 class="card-title">Fifth Avenue</h2>
-        <div class="summary card-body h-100 shadow-sm">
-        </div>
-      </article>
-      <article class="location col-12 col-md-4 card" id="nac" aria-label="NAC sensor">
-        <h2 class="card-title">NAC</h2>
-        <div class="summary card-body h-100 shadow-sm">
-        </div>
-      </article>
     </section>
     <section class="status-grid" aria-label="Canal status">
       <article>
-        <h2>Data connection</h2>
+        <h3>Data connection</h3>
         <p class="value" id="connection-status">Ready</p>
       </article>
       <article>
-        <h2>Latest update</h2>
+        <h3>Latest update</h3>
         <p class="value" id="latest-update">Waiting</p>
       </article>
       <article>
-        <h2>Active locations</h2>
+        <h3>Active locations</h3>
         <p class="value" id="active-locations">0</p>
       </article>
     </section>

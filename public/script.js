@@ -10,30 +10,32 @@ const $locations = {
 function updateLocationSummary(location, summary) {
     const $badge = $locations[location].querySelector(".badge");
     const $summary = $locations[location].querySelector(".summary");
+
+    switch (summary.safety_status) {
+        case "Safe":
+            $badge.classList.remove("bg-danger", "bg-warning");
+            $badge.classList.add("bg-success");
+            break;
+        case "Caution":
+            $badge.classList.remove("bg-success", "bg-danger");
+            $badge.classList.add("bg-warning");
+            break;
+        case "Unsafe":
+            $badge.classList.remove("bg-success", "bg-warning");
+            $badge.classList.add("bg-danger");
+            break;
+        default:
+            $badge.classList.remove("bg-success", "bg-danger", "bg-warning");
+    }
+    $badge.textContent = summary.safety_status ?? "Waiting";
   
-    if (!$locations[location]) return;
-  
-  switch (summary.safety_status) {
-    case "safe":
-      $locations[location].classList.remove("bg-danger");
-      $locations[location].classList.add("bg-success");
-      break;
-    case "unsafe":
-      $locations[location].classList.remove("bg-success");
-      $locations[location].classList.add("bg-danger");
-      break;
-    default:
-      $locations[location].classList.remove("bg-success", "bg-danger");
-  }
-  
-  $summary.innerHTML = `
-    <p class="value" id="${location}-safety"> Safety Status: ${summary.safety_status ?? "Waiting"}</p>
-    <p class="value" id="${location}-thickness"> Ice Thickness: ${summary.avg_ice_thickness ?? "Waiting"}</p>
-    <p class="value" id="${location}-surface"> Surface Temperature: ${summary.avg_surface_temperature ?? "Waiting"}</p>
-    <p class="value" id="${location}-temperature"> External Temperature: ${summary.avg_external_temperature ?? "Waiting"}</p>
-    <p class="value" id="${location}-snow"> Snow Accumulation: ${summary.max_snow_accumulation ?? "Waiting"}</p>
-    <p class="value" id="${location}-count"> Reading Count: ${summary.reading_count ?? "Waiting"}</p>
-  `;
+    $summary.innerHTML = `
+        <p class="value" id="${location}-thickness"> Ice Thickness: ${summary.avg_ice_thickness ?? "Waiting"}</p>
+        <p class="value" id="${location}-surface"> Surface Temperature: ${summary.avg_surface_temperature ?? "Waiting"}</p>
+        <p class="value" id="${location}-temperature"> External Temperature: ${summary.avg_external_temperature ?? "Waiting"}</p>
+        <p class="value" id="${location}-snow"> Snow Accumulation: ${summary.max_snow_accumulation ?? "Waiting"}</p>
+        <p class="value" id="${location}-count"> Reading Count: ${summary.reading_count ?? "Waiting"}</p>
+    `;
 }
 
 
