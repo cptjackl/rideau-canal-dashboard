@@ -7,7 +7,7 @@ const $locations = {
   "nac": document.querySelector("#nac"),
 };
 
-const chart = new Chart(document.querySelector("#ice-thickness-chart"), {
+const dowslakechart = new Chart(document.querySelector("#dows-lake-chart"), {
   type: "line",
   data: {
     labels: ["Dow's Lake", "Fifth Avenue", "NAC"],
@@ -51,7 +51,7 @@ function updateLocationSummary(location, summary) {
     $locations[location].setAttribute("aria-busy", "false");
 }
 
-async function loadChartData() {
+async function getHistoricalData() {
   const response = await fetch("/api/historical-data");
 
   if (!response.ok) {
@@ -65,7 +65,7 @@ async function loadChartData() {
 
 
 async function refreshDashboard() {
-    const chartData = await loadChartData();
+    const chartData = await getHistoricalData();
     try {
         const response = await fetch("/api/readings", {
         headers: { Accept: "application/json" },
@@ -81,18 +81,16 @@ async function refreshDashboard() {
         statusElement.textContent = "Connected";
         updateElement.textContent = new Date(firstReading._ts * 1000).toLocaleTimeString();
 
-        console.log(firstReading, secondReading, thirdReading);
-
         updateLocationSummary("dows-lake", firstReading);
         updateLocationSummary("fifth-avenue", secondReading);
         updateLocationSummary("nac", thirdReading);
 
-        chart.data.datasets[0].data = [
+        dowslakechart.data.datasets[0].data = [
             firstReading.avg_ice_thickness,
             secondReading.avg_ice_thickness,
             thirdReading.avg_ice_thickness,
         ];
-        chart.update();
+        dowslakechart.update();
 
     } catch (error) {
         console.error(error);

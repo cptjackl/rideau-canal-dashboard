@@ -77,20 +77,20 @@ app.get("/api/historical-data", async (req, res) => {
         const content = Buffer.concat(chunks).toString("utf8");
 
         if (!content.trim()) continue;
-        console.log(content);
-        const parsed = JSON.parse(content);
+        const lines = content
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean);
 
-        if (Array.isArray(parsed)) {
-          records.push(...parsed);
-        } else {
+        for (const line of lines) {
+          const parsed = JSON.parse(line);
           records.push(parsed);
         }
       }
     }
 
     records.sort((a, b) =>
-      new Date(a.timestamp ?? a._ts * 1000) -
-      new Date(b.timestamp ?? b._ts * 1000),
+      new Date(a.window_end) - new Date(b.window_end),
     );
 
     res.json(records);
