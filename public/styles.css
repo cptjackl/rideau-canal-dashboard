@@ -8,6 +8,12 @@ header{
     padding: 1rem 0;
 }
 
+footer{
+    background-color: #004d69;
+    color: #ffffff;
+    text-align: center;
+}
+
 .dashboard-shell {
   display: grid;
   grid-template-columns:
