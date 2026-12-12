@@ -8,7 +8,7 @@ const $locations = {
 };
 
 const chart = new Chart(document.querySelector("#ice-thickness-chart"), {
-  type: "bar",
+  type: "line",
   data: {
     labels: ["Dow's Lake", "Fifth Avenue", "NAC"],
     datasets: [{
