@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rideau Canal Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Rideau Canal Dashboard Sensor Dashboard</h1>
+  </header>
+
+  <main class="container">
+    <section id="locations" class="row" aria-label="Sensor locations">
+      <article class="location col" id="dows-lake" aria-label="Dow's Lake sensor">
+        <h2>Dow's Lake</h2>
+        <div class="summary">
+            
+        </div>
+      </article>
+      <article class="location col" id="fifth-avenue" aria-label="Fifth Avenue sensor">
+        <h2>Fifth Avenue</h2>
+        <div class="summary">
+
+        </div>
+      </article>
+      <article class="location col" id="nac" aria-label="NAC sensor">
+        <h2>NAC</h2>
+        <div class="summary">
+
+        </div>
+      </article>
+    </section>
+    <section class="status-grid" aria-label="Canal status">
+      <article>
+        <h2>Data connection</h2>
+        <p class="value" id="connection-status">Ready</p>
+      </article>
+      <article>
+        <h2>Latest update</h2>
+        <p class="value" id="latest-update">Waiting</p>
+      </article>
+      <article>
+        <h2>Active locations</h2>
+        <p class="value" id="active-locations">0</p>
+      </article>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
