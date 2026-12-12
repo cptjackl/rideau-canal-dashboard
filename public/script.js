@@ -7,16 +7,85 @@ const $locations = {
   "nac": document.querySelector("#nac"),
 };
 
-const dowslakechart = new Chart(document.querySelector("#dows-lake-chart"), {
-  type: "line",
-  data: {
-    labels: [],
-    datasets: [{
-      label: "Dow's Lake",
-      data: [],
-    }],
+const dowslakechart = new Chart(
+  document.querySelector("#dows-lake-chart"),
+  {
+    type: "line",
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: "Average Ice Thickness",
+          data: [],
+          borderColor: "#0d6efd",
+          backgroundColor: "rgba(13, 110, 253, 0.15)",
+          yAxisID: "thickness",
+          tension: 0.2,
+        },
+        {
+          label: "Average Surface Temperature",
+          data: [],
+          borderColor: "#dc3545",
+          backgroundColor: "rgba(220, 53, 69, 0.15)",
+          yAxisID: "temperature",
+          tension: 0.2,
+        },
+        {
+          label: "Average External Temperature",
+          data: [],
+          borderColor: "#fd7e14",
+          backgroundColor: "rgba(253, 126, 20, 0.15)",
+          yAxisID: "temperature",
+          tension: 0.2,
+        },
+        {
+          label: "Maximum Snow Accumulation",
+          data: [],
+          borderColor: "#198754",
+          backgroundColor: "rgba(25, 135, 84, 0.15)",
+          yAxisID: "thickness",
+          tension: 0.2,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        mode: "index",
+        intersect: false,
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: "Time",
+          },
+        },
+        temperature: {
+          type: "linear",
+          position: "left",
+          title: {
+            display: true,
+            text: "Temperature (\u00b0C)",
+          },
+        },
+        thickness: {
+          type: "linear",
+          position: "right",
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: "Thickness / Snow",
+          },
+          grid: {
+            drawOnChartArea: false,
+          },
+        },
+      },
+    },
   },
-});
+);
 
 function updateLocationSummary(location, summary) {
     $locations[location].setAttribute("aria-busy", "true");
@@ -66,14 +135,30 @@ async function getHistoricalData() {
       new Date(a.window_end) - new Date(b.window_end),
     );
   
-    chart.data.labels = dowLakeReadings.map((reading) =>
-    new Date(reading.window_end).toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    }),
-  );
+    dowslakechart.data.labels = dowLakeReadings.map((reading) =>
+        new Date(reading.window_end).toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+        }),
+        );
 
-  return { dowLakeReadings, fifthAvenueReadings, nacReadings };
+        dowslakechart.data.datasets[0].data = dowLakeReadings.map(
+        (reading) => reading.avg_ice_thickness,
+        );
+
+        dowslakechart.data.datasets[1].data = dowLakeReadings.map(
+        (reading) => reading.avg_surface_temperature,
+        );
+
+        dowslakechart.data.datasets[2].data = dowLakeReadings.map(
+        (reading) => reading.avg_external_temperature,
+        );
+
+        dowslakechart.data.datasets[3].data = dowLakeReadings.map(
+        (reading) => reading.max_snow_accumulation,
+        );
+
+        dowslakechart.update();
 }
 
 
