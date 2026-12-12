@@ -13,7 +13,16 @@
   </header>
 
   <main class="container">
-    
+    <section class="row" aria-label="Canal status">
+        <article>
+            <h3>Data connection</h3>
+            <p class="value" id="connection-status">Ready</p>
+        </article>
+        <article>
+            <h3>Latest update</h3>
+            <p class="value" id="latest-update">Waiting</p>
+        </article>
+    </section>
     <section id="readings" aria-label="Sensor readings">
         <h2>Sensor Readings</h2>
         <div class="row g-3">
@@ -36,20 +45,6 @@
                 </div>
             </article>
         </div>
-    </section>
-    <section class="status-grid" aria-label="Canal status">
-        <article>
-            <h3>Data connection</h3>
-            <p class="value" id="connection-status">Ready</p>
-        </article>
-        <article>
-            <h3>Latest update</h3>
-            <p class="value" id="latest-update">Waiting</p>
-        </article>
-        <article>
-            <h3>Active locations</h3>
-            <p class="value" id="active-locations">0</p>
-        </article>
     </section>
   </main>
   <script src="script.js"></script>
