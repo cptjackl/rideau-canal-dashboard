@@ -58,7 +58,7 @@ app.get("/api/historical-data", async (req, res) => {
         const match = blob.name.match(
           /aggregations\/(\d{4}-\d{2}-\d{2})\/(\d{2})-(\d{2})\//,
         );
-        
+
         if (!match) continue;
 
         const [, datePart, hour, minute] = match;

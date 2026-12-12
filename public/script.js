@@ -357,11 +357,10 @@ async function refreshDashboard() {
         updateLocationSummary("nac", thirdReading);
 
         const historicalData = await getHistoricalData();
-        for (chart of $charts) {
-            const location = chart.canvas.id.replace("-chart", "");
-            const readings = historicalData[location];
-            if (readings) {
-                updateChart(chart, readings);
+        for (const [location, chart] of Object.entries($charts)) {
+            const locationReadings = historicalData[location];
+            if (locationReadings) {
+                updateChart(chart, locationReadings);
             }
         }
 
