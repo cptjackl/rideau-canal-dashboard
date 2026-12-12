@@ -51,41 +51,53 @@ function updateLocationSummary(location, summary) {
     $locations[location].setAttribute("aria-busy", "false");
 }
 
+async function loadChartData() {
+  const response = await fetch("/api/historical-data");
+
+  if (!response.ok) {
+    throw new Error(`Request failed: ${response.status}`);
+  }
+
+  const readings = await response.json();
+  console.log(readings);
+  return readings;
+}
+
 
 async function refreshDashboard() {
+    const chartData = await loadChartData();
+    try {
+        const response = await fetch("/api/readings", {
+        headers: { Accept: "application/json" },
+        });
 
-  try {
-    const response = await fetch("/api/readings", {
-      headers: { Accept: "application/json" },
-    });
+        if (!response.ok) {
+        throw new Error(`Request failed: ${response.status}`);
+        }
 
-    if (!response.ok) {
-      throw new Error(`Request failed: ${response.status}`);
+        const readings = await response.json();
+        const [firstReading, secondReading, thirdReading] = readings;
+
+        statusElement.textContent = "Connected";
+        updateElement.textContent = new Date(firstReading._ts * 1000).toLocaleTimeString();
+
+        console.log(firstReading, secondReading, thirdReading);
+
+        updateLocationSummary("dows-lake", firstReading);
+        updateLocationSummary("fifth-avenue", secondReading);
+        updateLocationSummary("nac", thirdReading);
+
+        chart.data.datasets[0].data = [
+            firstReading.avg_ice_thickness,
+            secondReading.avg_ice_thickness,
+            thirdReading.avg_ice_thickness,
+        ];
+        chart.update();
+
+    } catch (error) {
+        console.error(error);
+        statusElement.textContent = "Unavailable";
     }
-
-    const readings = await response.json();
-    const [firstReading, secondReading, thirdReading] = readings;
-
-    statusElement.textContent = "Connected";
-    updateElement.textContent = new Date(firstReading._ts * 1000).toLocaleTimeString();
-
-    console.log(firstReading, secondReading, thirdReading);
-
-    updateLocationSummary("dows-lake", firstReading);
-    updateLocationSummary("fifth-avenue", secondReading);
-    updateLocationSummary("nac", thirdReading);
-
-    chart.data.datasets[0].data = [
-        firstReading.avg_ice_thickness,
-        secondReading.avg_ice_thickness,
-        thirdReading.avg_ice_thickness,
-    ];
-    chart.update();
-
-  } catch (error) {
-    console.error(error);
-    statusElement.textContent = "Unavailable";
-  }
 }
 
 refreshDashboard();
