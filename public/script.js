@@ -7,6 +7,17 @@ const $locations = {
   "nac": document.querySelector("#nac"),
 };
 
+const chart = new Chart(document.querySelector("#ice-thickness-chart"), {
+  type: "bar",
+  data: {
+    labels: ["Dow's Lake", "Fifth Avenue", "NAC"],
+    datasets: [{
+      label: "Average Ice Thickness",
+      data: [0, 0, 0],
+    }],
+  },
+});
+
 function updateLocationSummary(location, summary) {
     $locations[location].setAttribute("aria-busy", "true");
     const $badge = $locations[location].querySelector(".badge");
@@ -63,6 +74,13 @@ async function refreshDashboard() {
     updateLocationSummary("dows-lake", firstReading);
     updateLocationSummary("fifth-avenue", secondReading);
     updateLocationSummary("nac", thirdReading);
+
+    chart.data.datasets[0].data = [
+        firstReading.avg_ice_thickness,
+        secondReading.avg_ice_thickness,
+        thirdReading.avg_ice_thickness,
+    ];
+    chart.update();
 
   } catch (error) {
     console.error(error);
