@@ -8,6 +8,7 @@ const $locations = {
 };
 
 function updateLocationSummary(location, summary) {
+    $locations[location].setAttribute("aria-busy", "true");
     const $badge = $locations[location].querySelector(".badge");
     const $summary = $locations[location].querySelector(".summary");
 
@@ -36,6 +37,7 @@ function updateLocationSummary(location, summary) {
         <p class="value" id="${location}-snow"> Snow Accumulation: ${summary.max_snow_accumulation ?? "Waiting"}</p>
         <p class="value" id="${location}-count"> Reading Count: ${summary.reading_count ?? "Waiting"}</p>
     `;
+    $locations[location].setAttribute("aria-busy", "false");
 }
 
 

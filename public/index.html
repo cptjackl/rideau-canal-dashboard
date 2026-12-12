@@ -16,30 +16,31 @@
     <section class="row" aria-label="Canal status">
         <article>
             <h3>Data connection</h3>
-            <p class="value" id="connection-status">Ready</p>
+            <p class="" id="connection-status" role="status">Ready</p>
         </article>
         <article>
             <h3>Latest update</h3>
-            <p class="value" id="latest-update">Waiting</p>
+            <p class="value" id="latest-update" role="status">Waiting</p>
         </article>
     </section>
-    <section id="readings" aria-label="Sensor readings">
-        <h2>Sensor Readings</h2>
+    
+    <section id="status" aria-labelledby="status-label">
+        <h2 id="status-label" class="mb-3">Sensor Status</h2>
         <div class="row g-3">
-            <article class="location col-12 col-md-4 card" id="dows-lake" aria-label="Dow's Lake sensor">
-                <h3 class="card-title">Dow's Lake</h3>
+            <article class="location col-12 col-md-4 card" id="dows-lake" aria-labelledby="dows-lake-label" aria-live="polite" aria-atomic="true">
+                <h3 class="card-title" id="dows-lake-label">Dow's Lake</h3>
                 <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 ">Status</span>
                 <div class="summary card-body h-100 ">
                 </div>
             </article>
-            <article class="location col-12 col-md-4 card" id="fifth-avenue" aria-label="Fifth Avenue sensor">
-                <h3 class="card-title">Fifth Avenue</h3>
+            <article class="location col-12 col-md-4 card" id="fifth-avenue" aria-labelledby="fifth-avenue-label" aria-live="polite" aria-atomic="true">
+                <h3 class="card-title" id="fifth-avenue-label">Fifth Avenue</h3>
                 <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>
                 <div class="summary card-body h-100">
                 </div>
             </article>
-            <article class="location col-12 col-md-4 card" id="nac" aria-label="NAC sensor">
-                <h3 class="card-title">NAC</h3>
+            <article class="location col-12 col-md-4 card" id="nac" aria-labelledby="nac-label" aria-live="polite" aria-atomic="true">
+                <h3 class="card-title" id="nac-label">NAC</h3>
                 <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>
                 <div class="summary card-body h-100 ">
                 </div>
@@ -47,6 +48,9 @@
         </div>
     </section>
   </main>
+  <footer class="text-center mt-4">
+    <p>&copy; 2026 Rideau Canal Dashboard</p>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
