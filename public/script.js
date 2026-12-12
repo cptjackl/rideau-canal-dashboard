@@ -2,14 +2,31 @@ const statusElement = document.querySelector("#connection-status");
 const updateElement = document.querySelector("#latest-update");
 
 const $locations = {
-  "dows-lake": document.querySelector("#dows-lake").querySelector(".summary"),
-  "fifth-avenue": document.querySelector("#fifth-avenue").querySelector(".summary"),
-  "nac": document.querySelector("#nac").querySelector(".summary"),
+  "dows-lake": document.querySelector("#dows-lake"),
+  "fifth-avenue": document.querySelector("#fifth-avenue"),
+  "nac": document.querySelector("#nac"),
 };
 
 function updateLocationSummary(location, summary) {
-  if (!$locations[location]) return;
-  $locations[location].innerHTML = `
+    const $badge = $locations[location].querySelector(".badge");
+    const $summary = $locations[location].querySelector(".summary");
+  
+    if (!$locations[location]) return;
+  
+  switch (summary.safety_status) {
+    case "safe":
+      $locations[location].classList.remove("bg-danger");
+      $locations[location].classList.add("bg-success");
+      break;
+    case "unsafe":
+      $locations[location].classList.remove("bg-success");
+      $locations[location].classList.add("bg-danger");
+      break;
+    default:
+      $locations[location].classList.remove("bg-success", "bg-danger");
+  }
+  
+  $summary.innerHTML = `
     <p class="value" id="${location}-safety"> Safety Status: ${summary.safety_status ?? "Waiting"}</p>
     <p class="value" id="${location}-thickness"> Ice Thickness: ${summary.avg_ice_thickness ?? "Waiting"}</p>
     <p class="value" id="${location}-surface"> Surface Temperature: ${summary.avg_surface_temperature ?? "Waiting"}</p>
