@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rideau Canal Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="container-fluid d-flex flex-wrap justify-content-between align-items-center gap-3 py-3">
+        <h1 class="mb-0">Rideau Canal Sensor Dashboard</h1>
+
+        <div class="d-flex flex-wrap align-items-center gap-3" aria-label="Dashboard status">
+            <p class="mb-0" role="status">
+                <strong>Connection:</strong>
+                <span id="connection-status">Ready</span>
+            </p>
+
+            <p class="mb-0">
+                <strong>Latest update:</strong>
+                <span id="latest-update" aria-live="polite" aria-atomic="true">Waiting</span>
+            </p>
+        </div>
+    </header>
+
+    <div class="dashboard-shell">
+        <main class="dashboard-content">
+            <section id="status" aria-labelledby="status-label">
+                <h2 id="status-label" class="mb-3">Sensor Status</h2>
+                <div class="row g-3">
+                    <article class="location col-12 col-md-4 card" id="dows-lake" aria-labelledby="dows-lake-label" aria-live="polite" aria-atomic="true">
+                        <h3 class="card-title" id="dows-lake-label">Dow's Lake</h3>
+                        <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 ">Status</span>
+                        <div class="summary card-body h-100 ">
+                        </div>
+                    </article>
+                    <article class="location col-12 col-md-4 card" id="fifth-avenue" aria-labelledby="fifth-avenue-label" aria-live="polite" aria-atomic="true">
+                        <h3 class="card-title" id="fifth-avenue-label">Fifth Avenue</h3>
+                        <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>
+                        <div class="summary card-body h-100">
+                        </div>
+                    </article>
+                    <article class="location col-12 col-md-4 card" id="nac" aria-labelledby="nac-label" aria-live="polite" aria-atomic="true">
+                        <h3 class="card-title" id="nac-label">NAC</h3>
+                        <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>
+                        <div class="summary card-body h-100 ">
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="historical-data" aria-labelledby="historical-data-label">
+                <h2 id="historical-data-label" class="mb-3">Historical Data</h2>
+
+
+            </section>
+        </main>
+    </div>
+    <footer class="text-center mt-4">
+        <p>&copy; 2026 Rideau Canal Dashboard</p>
+    </footer>
+  <script src="script.js"></script>
+</body>
+</html>
