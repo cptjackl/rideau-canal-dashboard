@@ -10,10 +10,10 @@ const $locations = {
 const dowslakechart = new Chart(document.querySelector("#dows-lake-chart"), {
   type: "line",
   data: {
-    labels: ["Dow's Lake", "Fifth Avenue", "NAC"],
+    labels: [],
     datasets: [{
-      label: "Average Ice Thickness",
-      data: [0, 0, 0],
+      label: "Dow's Lake",
+      data: [],
     }],
   },
 });
@@ -59,8 +59,21 @@ async function getHistoricalData() {
   }
 
   const readings = await response.json();
-  console.log(readings);
-  return readings;
+
+  const dowLakeReadings = readings
+    .filter((reading) => reading.location === "Dow's Lake")
+    .sort((a, b) =>
+      new Date(a.window_end) - new Date(b.window_end),
+    );
+  
+    chart.data.labels = dowLakeReadings.map((reading) =>
+    new Date(reading.window_end).toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
+  );
+
+  return { dowLakeReadings, fifthAvenueReadings, nacReadings };
 }
 
 
