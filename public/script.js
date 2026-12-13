@@ -107,6 +107,18 @@ const $charts = {
                         },
                     },
                 },
+                plugins: {
+                    legend: {
+                        labels: {
+                            usePointStyle: true,
+                        },
+                    },
+                },
+                elements: {
+                    point: {
+                        radius: 3,
+                    },
+                },
             },
         },
     ),
@@ -186,6 +198,18 @@ const $charts = {
                         },
                     },
                 },
+                plugins: {
+                    legend: {
+                        labels: {
+                            usePointStyle: true,
+                        },
+                    },
+                },
+                elements: {
+                    point: {
+                        radius: 3,
+                    },
+                },
             },
         },
     ),
@@ -203,15 +227,19 @@ const $charts = {
                         backgroundColor: "rgba(13, 110, 253, 0.15)",
                         yAxisID: "thickness",
                         tension: 0.2,
+                        borderDash: [],             // Solid
+                        pointStyle: "circle"
                     },
                     {
                         label: "Average Surface Temperature",
                         data: [],
                         borderColor: "#dc3545",
                         backgroundColor: "rgba(220, 53, 69, 0.15)",
-
                         yAxisID: "temperature",
                         tension: 0.2,
+                        borderDash: [6, 4],         // Dashed
+                        pointStyle: "rect"
+
                     },
                     {
                         label: "Average External Temperature",
@@ -220,6 +248,8 @@ const $charts = {
                         backgroundColor: "rgba(253, 126, 20, 0.15)",
                         yAxisID: "temperature",
                         tension: 0.2,
+                        borderDash: [2, 4],         // Dotted
+                        pointStyle: "triangle"
                     },
                     {
                         label: "Maximum Snow Accumulation",
@@ -228,6 +258,8 @@ const $charts = {
                         backgroundColor: "rgba(25, 135, 84, 0.15)",
                         yAxisID: "thickness",
                         tension: 0.2,
+                        borderDash: [10, 4, 2, 4],  // Dash-dot
+                        pointStyle: "rectRounded",
                     },
                 ],
             },
@@ -264,6 +296,18 @@ const $charts = {
                         grid: {
                             drawOnChartArea: false,
                         },
+                    },
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            usePointStyle: true,
+                        },
+                    },
+                },
+                elements: {
+                    point: {
+                        radius: 3,
                     },
                 },
             },
