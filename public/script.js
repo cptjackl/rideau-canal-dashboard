@@ -2,6 +2,27 @@ const statusElement = document.querySelector("#connection-status");
 const updateElement = document.querySelector("#latest-update");
 const announcementElement = document.querySelector("#dashboard-announcement");
 let lastDashboardAnnouncement = "";
+let lastConnectionStatus = "Ready";
+
+function updateConnectionStatus(status) {
+    if (status === lastConnectionStatus) {
+        return null;
+    }
+
+    statusElement.textContent = status;
+
+    let connectionAnnouncement;
+    if (status === "Unavailable") {
+        connectionAnnouncement = "Dashboard connection unavailable.";
+    } else if (lastConnectionStatus === "Unavailable") {
+        connectionAnnouncement = "Dashboard connection restored.";
+    } else {
+        connectionAnnouncement = "Dashboard connection established.";
+    }
+
+    lastConnectionStatus = status;
+    return connectionAnnouncement;
+}
 
 const $locations = {
     "dows-lake": document.querySelector("#dows-lake"),
@@ -391,7 +412,7 @@ async function refreshDashboard() {
         const readings = await response.json();
         const [firstReading, secondReading, thirdReading] = readings;
 
-        statusElement.textContent = "Connected";
+        const connectionAnnouncement = updateConnectionStatus("Connected");
         updateElement.textContent = new Date(firstReading._ts * 1000).toLocaleTimeString();
 
         updateLocationSummary("dows-lake", firstReading);
@@ -399,6 +420,7 @@ async function refreshDashboard() {
         updateLocationSummary("nac", thirdReading);
 
         const dashboardAnnouncement =
+            `${connectionAnnouncement ? `${connectionAnnouncement} ` : ""}` +
             `Dashboard updated. Dow's Lake: ${firstReading.safety_status ?? "Waiting"}; ` +
             `Fifth Avenue: ${secondReading.safety_status ?? "Waiting"}; ` +
             `NAC: ${thirdReading.safety_status ?? "Waiting"}.`;
@@ -417,7 +439,7 @@ async function refreshDashboard() {
 
     } catch (error) {
         console.error(error);
-        statusElement.textContent = "Unavailable";
+        updateConnectionStatus("Unavailable");
         const dashboardAnnouncement = "Dashboard data is unavailable.";
         if (dashboardAnnouncement !== lastDashboardAnnouncement) {
             announcementElement.textContent = dashboardAnnouncement;
