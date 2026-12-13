@@ -247,6 +247,12 @@ const $charts = {
     )
 };
 
+$tables = {
+    "dows-lake": document.getElementById("dows-lake-historical-table"),
+    "fifth-avenue": document.getElementById("fifth-avenue-historical-table"),
+    "nac": document.getElementById("nac-historical-table"),
+};
+
 function updateLocationSummary(location, summary) {
     $locations[location].setAttribute("aria-busy", "true");
     const $badge = $locations[location].querySelector(".badge");
@@ -309,7 +315,7 @@ async function getHistoricalData() {
     return locationReadings;
 }
 
-function updateChart(chart, readings) {
+function updateHistoricalData(chart, table, readings) {
     chart.data.labels = readings.map((reading) =>
         new Date(reading.window_end).toLocaleTimeString([], {
             hour: "2-digit",
@@ -334,7 +340,33 @@ function updateChart(chart, readings) {
     );
 
     chart.update();
+
+    table.innerHTML = `
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Ice Thickness</th>
+                    <th>Surface Temperature</th>
+                    <th>External Temperature</th>
+                    <th>Snow Accumulation</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${readings.map(reading => `
+                    <tr>
+                        <td>${new Date(reading.window_end).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
+                        <td>${reading.avg_ice_thickness ?? "Waiting"}</td>
+                        <td>${reading.avg_surface_temperature ?? "Waiting"}</td>
+                        <td>${reading.avg_external_temperature ?? "Waiting"}</td>
+                        <td>${reading.max_snow_accumulation ?? "Waiting"}</td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+    `;
 }
+
 
 async function refreshDashboard() {
     try {
@@ -360,7 +392,7 @@ async function refreshDashboard() {
         for (const [location, chart] of Object.entries($charts)) {
             const locationReadings = historicalData[location];
             if (locationReadings) {
-                updateChart(chart, locationReadings);
+                updateHistoricalData(chart, $tables[location], locationReadings);
             }
         }
 
