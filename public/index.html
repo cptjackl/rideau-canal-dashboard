@@ -21,8 +21,9 @@
 
             <p class="mb-0">
                 <strong>Latest update:</strong>
-                <span id="latest-update" aria-live="polite" aria-atomic="true">Waiting</span>
+                <span id="latest-update">Waiting</span>
             </p>
+            <p class="visually-hidden" id="dashboard-announcement" role="status" aria-atomic="true"></p>
         </div>
     </header>
 
@@ -31,23 +32,21 @@
             <section id="status" aria-labelledby="status-label">
                 <h2 id="status-label" class="mb-3">Sensor Status</h2>
                 <div class="row g-3">
-                    <article class="location col-12 col-md-4 card" id="dows-lake" aria-labelledby="dows-lake-label"
-                        aria-live="polite" aria-atomic="true">
+                    <article class="location col-12 col-md-4 card" id="dows-lake" aria-labelledby="dows-lake-label">
                         <h3 class="card-title" id="dows-lake-label">Dow's Lake</h3>
                         <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 ">Status</span>
                         <div class="summary card-body h-100 ">
                         </div>
                     </article>
                     <article class="location col-12 col-md-4 card" id="fifth-avenue"
-                        aria-labelledby="fifth-avenue-label" aria-live="polite" aria-atomic="true">
+                        aria-labelledby="fifth-avenue-label">
                         <h3 class="card-title" id="fifth-avenue-label">Fifth Avenue</h3>
                         <span
                             class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>
                         <div class="summary card-body h-100">
                         </div>
                     </article>
-                    <article class="location col-12 col-md-4 card" id="nac" aria-labelledby="nac-label"
-                        aria-live="polite" aria-atomic="true">
+                    <article class="location col-12 col-md-4 card" id="nac" aria-labelledby="nac-label">
                         <h3 class="card-title" id="nac-label">NAC</h3>
                         <span
                             class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>

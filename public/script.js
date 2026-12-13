@@ -1,5 +1,7 @@
 const statusElement = document.querySelector("#connection-status");
 const updateElement = document.querySelector("#latest-update");
+const announcementElement = document.querySelector("#dashboard-announcement");
+let lastDashboardAnnouncement = "";
 
 const $locations = {
     "dows-lake": document.querySelector("#dows-lake"),
@@ -396,6 +398,15 @@ async function refreshDashboard() {
         updateLocationSummary("fifth-avenue", secondReading);
         updateLocationSummary("nac", thirdReading);
 
+        const dashboardAnnouncement =
+            `Dashboard updated. Dow's Lake: ${firstReading.safety_status ?? "Waiting"}; ` +
+            `Fifth Avenue: ${secondReading.safety_status ?? "Waiting"}; ` +
+            `NAC: ${thirdReading.safety_status ?? "Waiting"}.`;
+        if (dashboardAnnouncement !== lastDashboardAnnouncement) {
+            announcementElement.textContent = dashboardAnnouncement;
+            lastDashboardAnnouncement = dashboardAnnouncement;
+        }
+
         const historicalData = await getHistoricalData();
         for (const [location, chart] of Object.entries($charts)) {
             const locationReadings = historicalData[location];
@@ -407,6 +418,11 @@ async function refreshDashboard() {
     } catch (error) {
         console.error(error);
         statusElement.textContent = "Unavailable";
+        const dashboardAnnouncement = "Dashboard data is unavailable.";
+        if (dashboardAnnouncement !== lastDashboardAnnouncement) {
+            announcementElement.textContent = dashboardAnnouncement;
+            lastDashboardAnnouncement = dashboardAnnouncement;
+        }
     }
 }
 
