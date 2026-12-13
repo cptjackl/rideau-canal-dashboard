@@ -30,51 +30,6 @@ const $locations = {
     "nac": document.querySelector("#nac")
 };
 
-function createLineDatasets() {
-    return [
-        {
-            label: "Average Ice Thickness",
-            data: [],
-            borderColor: "#0d6efd",
-            backgroundColor: "rgba(13, 110, 253, 0.15)",
-            yAxisID: "thickness",
-            tension: 0.2,
-            borderDash: [],
-            pointStyle: "circle",
-        },
-        {
-            label: "Average Surface Temperature",
-            data: [],
-            borderColor: "#dc3545",
-            backgroundColor: "rgba(220, 53, 69, 0.15)",
-            yAxisID: "temperature",
-            tension: 0.2,
-            borderDash: [6, 4],
-            pointStyle: "rect",
-        },
-        {
-            label: "Average External Temperature",
-            data: [],
-            borderColor: "#A84900",
-            backgroundColor: "rgba(253, 126, 20, 0.15)",
-            yAxisID: "temperature",
-            tension: 0.2,
-            borderDash: [2, 4],
-            pointStyle: "triangle",
-        },
-        {
-            label: "Maximum Snow Accumulation",
-            data: [],
-            borderColor: "#198754",
-            backgroundColor: "rgba(25, 135, 84, 0.15)",
-            yAxisID: "thickness",
-            tension: 0.2,
-            borderDash: [10, 4, 2, 4],
-            pointStyle: "rectRounded",
-        },
-    ];
-}
-
 const $charts = {
     "dows-lake": new Chart(
         document.querySelector("#dows-lake-chart"),
@@ -82,7 +37,48 @@ const $charts = {
             type: "line",
             data: {
                 labels: [],
-                datasets: createLineDatasets(),
+                datasets: [
+                    {
+                        label: "Average Ice Thickness",
+                        data: [],
+                        borderColor: "#0d6efd",
+                        backgroundColor: "rgba(13, 110, 253, 0.15)",
+                        yAxisID: "thickness",
+                        tension: 0.2,
+                        borderDash: [],             // Solid
+                        pointStyle: "circle",
+                    },
+                    {
+                        label: "Average Surface Temperature",
+                        data: [],
+                        borderColor: "#dc3545",
+                        backgroundColor: "rgba(220, 53, 69, 0.15)",
+                        yAxisID: "temperature",
+                        tension: 0.2,
+                        borderDash: [6, 4],         // Dashed
+                        pointStyle: "rect",
+                    },
+                    {
+                        label: "Average External Temperature",
+                        data: [],
+                        borderColor: "#A84900",
+                        backgroundColor: "rgba(253, 126, 20, 0.15)",
+                        yAxisID: "temperature",
+                        tension: 0.2,
+                        borderDash: [2, 4],         // Dotted
+                        pointStyle: "triangle",
+                    },
+                    {
+                        label: "Maximum Snow Accumulation",
+                        data: [],
+                        borderColor: "#198754",
+                        backgroundColor: "rgba(25, 135, 84, 0.15)",
+                        yAxisID: "thickness",
+                        tension: 0.2,
+                        borderDash: [10, 4, 2, 4],  // Dash-dot
+                        pointStyle: "rectRounded",
+                    },
+                ],
             },
             options: {
                 responsive: true,
@@ -128,7 +124,7 @@ const $charts = {
                 },
                 elements: {
                     point: {
-                        radius: 3,
+                        radius: 7,
                     },
                 },
             },
@@ -140,7 +136,48 @@ const $charts = {
             type: "line",
             data: {
                 labels: [],
-                datasets: createLineDatasets(),
+                datasets: [
+                    {
+                        label: "Average Ice Thickness",
+                        data: [],
+                        borderColor: "#0d6efd",
+                        backgroundColor: "rgba(13, 110, 253, 0.15)",
+                        yAxisID: "thickness",
+                        tension: 0.2,
+                        borderDash: [],             // Solid
+                        pointStyle: "circle",
+                    },
+                    {
+                        label: "Average Surface Temperature",
+                        data: [],
+                        borderColor: "#dc3545",
+                        backgroundColor: "rgba(220, 53, 69, 0.15)",
+                        yAxisID: "temperature",
+                        tension: 0.2,
+                        borderDash: [6, 4],         // Dashed
+                        pointStyle: "rect",
+                    },
+                    {
+                        label: "Average External Temperature",
+                        data: [],
+                        borderColor: "#A84900",
+                        backgroundColor: "rgba(253, 126, 20, 0.15)",
+                        yAxisID: "temperature",
+                        tension: 0.2,
+                        borderDash: [2, 4],         // Dotted
+                        pointStyle: "triangle",
+                    },
+                    {
+                        label: "Maximum Snow Accumulation",
+                        data: [],
+                        borderColor: "#198754",
+                        backgroundColor: "rgba(25, 135, 84, 0.15)",
+                        yAxisID: "thickness",
+                        tension: 0.2,
+                        borderDash: [10, 4, 2, 4],  // Dash-dot
+                        pointStyle: "rectRounded",
+                    },
+                ],
             },
             options: {
                 responsive: true,
@@ -186,7 +223,7 @@ const $charts = {
                 },
                 elements: {
                     point: {
-                        radius: 3,
+                        radius: 7,
                     },
                 },
             },
@@ -198,7 +235,49 @@ const $charts = {
             type: "line",
             data: {
                 labels: [],
-                datasets: createLineDatasets(),
+                datasets: [
+                    {
+                        label: "Average Ice Thickness",
+                        data: [],
+                        borderColor: "#0d6efd",
+                        backgroundColor: "rgba(13, 110, 253, 0.15)",
+                        yAxisID: "thickness",
+                        tension: 0.2,
+                        borderDash: [],             // Solid
+                        pointStyle: "circle"
+                    },
+                    {
+                        label: "Average Surface Temperature",
+                        data: [],
+                        borderColor: "#dc3545",
+                        backgroundColor: "rgba(220, 53, 69, 0.15)",
+                        yAxisID: "temperature",
+                        tension: 0.2,
+                        borderDash: [6, 4],         // Dashed
+                        pointStyle: "rect"
+
+                    },
+                    {
+                        label: "Average External Temperature",
+                        data: [],
+                        borderColor: "#A84900",
+                        backgroundColor: "rgba(253, 126, 20, 0.15)",
+                        yAxisID: "temperature",
+                        tension: 0.2,
+                        borderDash: [2, 4],         // Dotted
+                        pointStyle: "triangle"
+                    },
+                    {
+                        label: "Maximum Snow Accumulation",
+                        data: [],
+                        borderColor: "#198754",
+                        backgroundColor: "rgba(25, 135, 84, 0.15)",
+                        yAxisID: "thickness",
+                        tension: 0.2,
+                        borderDash: [10, 4, 2, 4],  // Dash-dot
+                        pointStyle: "rectRounded",
+                    },
+                ],
             },
             options: {
                 responsive: true,
@@ -244,7 +323,7 @@ const $charts = {
                 },
                 elements: {
                     point: {
-                        radius: 3,
+                        radius: 7,
                     },
                 },
             },
