@@ -356,18 +356,23 @@ function updateHistoricalData(chart, table, readings) {
                 </tr>
             </thead>
             <tbody>
-                ${readings.map(reading => `
+            
+                ${readings.length === 0 ? `
+                    <tr>
+                        <td colspan="5">No historical readings are available.</td>
+                    </tr>
+                ` : readings.map(reading => `
                     <tr>
                         <th scope="row">${new Date(reading.window_end).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</th>
-                        <td>${reading.avg_ice_thickness ?? "n/a"}</td>
-                        <td>${reading.avg_surface_temperature ?? "n/a"}</td>
-                        <td>${reading.avg_external_temperature ?? "n/a"}</td>
-                        <td>${reading.max_snow_accumulation ?? "n/a"}</td>
+                        <td>${reading.avg_ice_thickness ?? "Not Available"}</td>
+                        <td>${reading.avg_surface_temperature ?? "Not Available"}</td>
+                        <td>${reading.avg_external_temperature ?? "Not Available"}</td>
+                        <td>${reading.max_snow_accumulation ?? "Not Available"}</td>
                     </tr>
                 `).join("")}
-            </tbody>
-        </table>
-    `;
+            </tbody >
+        </table >
+        `;
 }
 
 
