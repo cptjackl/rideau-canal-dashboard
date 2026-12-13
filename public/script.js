@@ -57,7 +57,7 @@ const $charts = {
                     {
                         label: "Average External Temperature",
                         data: [],
-                        borderColor: "#fd7e14",
+                        borderColor: "#A84900",
                         backgroundColor: "rgba(253, 126, 20, 0.15)",
                         yAxisID: "temperature",
                         tension: 0.2,
@@ -136,7 +136,7 @@ const $charts = {
                     {
                         label: "Average External Temperature",
                         data: [],
-                        borderColor: "#fd7e14",
+                        borderColor: "#A84900",
                         backgroundColor: "rgba(253, 126, 20, 0.15)",
                         yAxisID: "temperature",
                         tension: 0.2,
@@ -209,13 +209,14 @@ const $charts = {
                         data: [],
                         borderColor: "#dc3545",
                         backgroundColor: "rgba(220, 53, 69, 0.15)",
+
                         yAxisID: "temperature",
                         tension: 0.2,
                     },
                     {
                         label: "Average External Temperature",
                         data: [],
-                        borderColor: "#fd7e14",
+                        borderColor: "#A84900",
                         backgroundColor: "rgba(253, 126, 20, 0.15)",
                         yAxisID: "temperature",
                         tension: 0.2,
