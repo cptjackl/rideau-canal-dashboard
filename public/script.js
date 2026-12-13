@@ -343,23 +343,26 @@ function updateHistoricalData(chart, table, readings) {
 
     table.innerHTML = `
         <table class="table">
+        <caption>
+            ${readings[0]?.location ?? "Location"} historical readings for the past hour
+        </caption>
             <thead>
                 <tr>
-                    <th>Time</th>
-                    <th>Ice Thickness</th>
-                    <th>Surface Temperature</th>
-                    <th>External Temperature</th>
-                    <th>Snow Accumulation</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Ice Thickness (cm)</th>
+                    <th scope="col">Surface Temperature (°C)</th>
+                    <th scope="col">External Temperature (°C)</th>
+                    <th scope="col">Snow Accumulation (cm)</th>
                 </tr>
             </thead>
             <tbody>
                 ${readings.map(reading => `
                     <tr>
-                        <td>${new Date(reading.window_end).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
-                        <td>${reading.avg_ice_thickness ?? "Waiting"}</td>
-                        <td>${reading.avg_surface_temperature ?? "Waiting"}</td>
-                        <td>${reading.avg_external_temperature ?? "Waiting"}</td>
-                        <td>${reading.max_snow_accumulation ?? "Waiting"}</td>
+                        <th scope="row">${new Date(reading.window_end).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</th>
+                        <td>${reading.avg_ice_thickness ?? "n/a"}</td>
+                        <td>${reading.avg_surface_temperature ?? "n/a"}</td>
+                        <td>${reading.avg_external_temperature ?? "n/a"}</td>
+                        <td>${reading.max_snow_accumulation ?? "n/a"}</td>
                     </tr>
                 `).join("")}
             </tbody>
