@@ -236,12 +236,16 @@ Deploy and configure the dashboard in the Azure portal.
 7. **Deploy the source code**
 
    - In the web app, open **Deployment** > **Deployment Center**.
-   - Choose **GitHub Actions** or **Local Git** as the deployment source.
-   - Follow the portal prompts to authorize the source and select the repository and branch.
-   - For a ZIP deployment, open **Advanced Tools** > **Go**, select **Bash**, change to the project directory, and run `zip -r ../rideau-dashboard.zip .` before uploading the ZIP through **Deployment** > **Advanced Tools** or using another deployment option.
-   - Wait for the deployment to finish and confirm that it succeeded.
-
-   If the repository is connected through GitHub Actions, verify that the workflow includes `npm install` and `npm start`.
+   - Set the source to **GitHub**.
+   - Select **Authorize** and sign in to GitHub if prompted.
+   - Select the repository containing the dashboard.
+   - Select the organization, repository, and production branch.
+   - Select **GitHub Actions** as the build provider if prompted.
+   - Keep the workflow option enabled so Azure creates a deployment workflow in the repository.
+   - Select **Save**.
+   - Open the repository on GitHub and select **Actions**.
+   - Open the most recent workflow run and confirm that the build and deployment jobs complete successfully.
+   - Subsequent pushes to the selected branch automatically trigger a new deployment.
 
 8. **Open the dashboard**
 
