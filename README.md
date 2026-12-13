@@ -21,7 +21,7 @@ The dashboard combines the latest sensor summaries stored in Azure Cosmos DB wit
 - npm
 - An Azure Cosmos DB account and database/container
 - An Azure Storage account and blob container
-- Azure CLI and an Azure subscription for deployment
+- An Azure subscription for portal deployment
 
 ## Installation
 
@@ -162,73 +162,93 @@ If Blob Storage cannot be read or an aggregation file cannot be processed, the e
 
 ## Deployment to Azure App Service
 
-The following example deploys the app as a Linux Node.js App Service from the repository root.
+Deploy and configure the dashboard in the Azure portal.
 
-1. Sign in and select a subscription:
+1. **Create a resource group**
 
-   ```bash
-   az login
-   az account set --subscription "<subscription-id>"
-   ```
+   - Open the [Azure portal](https://portal.azure.com).
+   - Search for **Resource groups** and select **Create**.
+   - Enter a resource group name, such as `rideau-dashboard-rg`.
+   - Select a region close to your users, such as `Canada Central`.
+   - Select **Review + create**, then **Create**.
 
-2. Create a resource group and App Service plan:
+2. **Create the Cosmos DB account**
 
-   ```bash
-   az group create --name rideau-dashboard-rg --location canadacentral
-   az appservice plan create \
-     --name rideau-dashboard-plan \
-     --resource-group rideau-dashboard-rg \
-     --sku B1 \
-     --is-linux
-   ```
+   - In the resource group, select **Create**.
+   - Search for **Azure Cosmos DB** and select **Create** under **Azure Cosmos DB for NoSQL**.
+   - Choose the subscription and resource group.
+   - Enter a globally unique account name.
+   - Select an appropriate location and capacity mode.
+   - Select **Review + create**, then **Create**.
+   - When deployment finishes, open **Data Explorer** and create a database and container for the sensor readings.
+   - Open **Keys** and copy the **Primary or Secondary Connection String** for use as `COSMOS_CONNECTION_STRING`.
 
-3. Create the web app with a supported Node.js runtime:
+3. **Create the Storage account**
 
-   ```bash
-   az webapp create \
-     --resource-group rideau-dashboard-rg \
-     --plan rideau-dashboard-plan \
-     --name <globally-unique-app-name> \
-     --runtime "NODE:20-lts"
-   ```
+   - In the resource group, select **Create**.
+   - Search for **Storage account** and select **Create**.
+   - Choose the subscription and resource group.
+   - Enter a globally unique storage account name.
+   - Select a region and keep the default performance and redundancy settings unless your requirements differ.
+   - Select **Review + create**, then **Create**.
+   - Open the new storage account, select **Containers** under **Data storage**, and create the blob container used for aggregation files.
+   - Open **Access keys** and copy the storage account connection string for use as `AZURE_STORAGE_CONNECTION_STRING`.
 
-4. Configure the application settings:
+4. **Create the App Service app**
 
-   ```bash
-   az webapp config appsettings set \
-     --resource-group rideau-dashboard-rg \
-     --name <globally-unique-app-name> \
-     --settings \
-       COSMOS_CONNECTION_STRING="<cosmos-db-primary-or-secondary-connection-string>" \
-       COSMOS_DATABASE="<cosmos-database-name>" \
-       COSMOS_CONTAINER="<cosmos-container-name>" \
-       AZURE_STORAGE_CONNECTION_STRING="<storage-account-connection-string>" \
-       AZURE_STORAGE_CONTAINER_NAME="<blob-container-name>"
-   ```
+   - In the resource group, select **Create**.
+   - Search for **Web App** and select **Create**.
+   - Choose the subscription and resource group.
+   - Enter a globally unique app name.
+   - Set **Publish** to **Code** and **Runtime stack** to a supported Node.js LTS release.
+   - Select an operating system and region.
+   - Choose or create a Linux App Service plan.
+   - Select **Review + create**, then **Create**.
 
-5. Configure the startup command and deploy:
+5. **Configure application settings**
 
-   ```bash
-   az webapp config set \
-     --resource-group rideau-dashboard-rg \
-     --name <globally-unique-app-name> \
-     --startup-file "npm start"
+   - Open the web app.
+   - Under **Settings**, select **Environment variables**.
+   - Add the following application settings:
 
-   az webapp up \
-     --resource-group rideau-dashboard-rg \
-     --name <globally-unique-app-name> \
-     --runtime "NODE:20-lts"
-   ```
+   | Name | Value |
+   | --- | --- |
+   | `COSMOS_CONNECTION_STRING` | Cosmos DB account connection string |
+   | `COSMOS_DATABASE` | Cosmos DB database name |
+   | `COSMOS_CONTAINER` | Cosmos DB container name |
+   | `AZURE_STORAGE_CONNECTION_STRING` | Storage account connection string |
+   | `AZURE_STORAGE_CONTAINER_NAME` | Storage blob container name |
 
-6. Open the deployed app:
+   - Apply the settings and allow the app to restart.
 
-   ```bash
-   az webapp browse \
-     --resource-group rideau-dashboard-rg \
-     --name <globally-unique-app-name>
-   ```
+6. **Configure the startup command**
 
-Alternatively, deploy through GitHub Actions or Azure CLI ZIP deployment. Keep Cosmos DB and Storage credentials as App Service application settings rather than in source control.
+   - In the web app, open **Settings** > **Configuration**.
+   - Open the **General settings** tab.
+   - Set **Startup Command** to:
+
+     ```bash
+     npm start
+     ```
+
+   - Select **Save**.
+
+7. **Deploy the source code**
+
+   - In the web app, open **Deployment** > **Deployment Center**.
+   - Choose **GitHub Actions** or **Local Git** as the deployment source.
+   - Follow the portal prompts to authorize the source and select the repository and branch.
+   - For a ZIP deployment, open **Advanced Tools** > **Go**, select **Bash**, change to the project directory, and run `zip -r ../rideau-dashboard.zip .` before uploading the ZIP through **Deployment** > **Advanced Tools** or using another deployment option.
+   - Wait for the deployment to finish and confirm that it succeeded.
+
+   If the repository is connected through GitHub Actions, verify that the workflow includes `npm install` and `npm start`.
+
+8. **Open the dashboard**
+
+   - In the web app **Overview** page, select **Browse**.
+   - The app is typically available at `https://<app-name>.azurewebsites.net`.
+
+Keep database and storage credentials in App Service application settings rather than source control. For production deployments, restrict public access and consider using managed identities or Azure Key Vault where appropriate.
 
 ## Troubleshooting
 
