@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,20 +8,22 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <header class="container-fluid d-flex flex-wrap justify-content-between align-items-center gap-3 py-3">
         <h1 class="mb-0">Rideau Canal Sensor Dashboard</h1>
 
         <div class="d-flex flex-wrap align-items-center gap-3" aria-label="Dashboard status">
-            <p class="mb-0" role="status">
+            <p class="mb-0">
                 <strong>Connection:</strong>
                 <span id="connection-status">Ready</span>
             </p>
 
             <p class="mb-0">
                 <strong>Latest update:</strong>
-                <span id="latest-update" aria-live="polite" aria-atomic="true">Waiting</span>
+                <span id="latest-update">Waiting</span>
             </p>
+            <p class="visually-hidden" id="dashboard-announcement" role="status" aria-atomic="true"></p>
         </div>
     </header>
 
@@ -29,21 +32,24 @@
             <section id="status" aria-labelledby="status-label">
                 <h2 id="status-label" class="mb-3">Sensor Status</h2>
                 <div class="row g-3">
-                    <article class="location col-12 col-md-4 card" id="dows-lake" aria-labelledby="dows-lake-label" aria-live="polite" aria-atomic="true">
+                    <article class="location col-12 col-md-4 card" id="dows-lake" aria-labelledby="dows-lake-label">
                         <h3 class="card-title" id="dows-lake-label">Dow's Lake</h3>
                         <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 ">Status</span>
                         <div class="summary card-body h-100 ">
                         </div>
                     </article>
-                    <article class="location col-12 col-md-4 card" id="fifth-avenue" aria-labelledby="fifth-avenue-label" aria-live="polite" aria-atomic="true">
+                    <article class="location col-12 col-md-4 card" id="fifth-avenue"
+                        aria-labelledby="fifth-avenue-label">
                         <h3 class="card-title" id="fifth-avenue-label">Fifth Avenue</h3>
-                        <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>
+                        <span
+                            class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>
                         <div class="summary card-body h-100">
                         </div>
                     </article>
-                    <article class="location col-12 col-md-4 card" id="nac" aria-labelledby="nac-label" aria-live="polite" aria-atomic="true">
+                    <article class="location col-12 col-md-4 card " id="nac" aria-labelledby="nac-label">
                         <h3 class="card-title" id="nac-label">NAC</h3>
-                        <span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>
+                        <span
+                            class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2 px-2 py-1">Status</span>
                         <div class="summary card-body h-100 ">
                         </div>
                     </article>
@@ -54,15 +60,29 @@
                 <h2 id="historical-data-label" class="mb-3">Historical Data</h2>
                 <article id="dows-lake-historical" aria-labelledby="dows-lake-historical-label">
                     <h3 class="card-title" id="dows-lake-historical-label">Dow's Lake Historical Data</h3>
-                    <canvas class="chart" id="dows-lake-chart" aria-label="Dow's Lake chart"></canvas>
+                    <canvas class="chart" id="dows-lake-chart" role="img"
+                        aria-label="Dow's Lake historical data chart"></canvas>
+                    <details>
+                        <summary>Show Historical Data for Dow's Lake location</summary>
+                        <div id="dows-lake-historical-table" class="table-responsive"></div>
+                    </details>
                 </article>
                 <article id="fifth-avenue-historical" aria-labelledby="fifth-avenue-historical-label">
                     <h3 class="card-title" id="fifth-avenue-historical-label">Fifth Avenue Historical Data</h3>
-                    <canvas class="chart" id="fifth-avenue-chart" aria-label="Fifth Avenue chart"></canvas>
+                    <canvas class="chart" id="fifth-avenue-chart" role="img"
+                        aria-label="Fifth Avenue historical data chart"></canvas>
+                    <details>
+                        <summary>Show Historical Data for Fifth Avenue location</summary>
+                        <div id="fifth-avenue-historical-table" class="table-responsive"></div>
+                    </details>
                 </article>
                 <article id="nac-historical" aria-labelledby="nac-historical-label">
                     <h3 class="card-title" id="nac-historical-label">NAC Historical Data</h3>
-                    <canvas class="chart" id="nac-chart" aria-label="NAC chart"></canvas>
+                    <canvas class="chart" id="nac-chart" role="img" aria-label="NAC historical data chart"></canvas>
+                    <details>
+                        <summary>Show Historical Data for NAC location</summary>
+                        <div id="nac-historical-table" class="table-responsive"></div>
+                    </details>
                 </article>
             </section>
         </main>
@@ -73,4 +93,5 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
