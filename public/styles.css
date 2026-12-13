@@ -1,4 +1,4 @@
-body{
+body {
     background-color: #f5f5f5;
 
     min-height: 100vh;
@@ -6,13 +6,13 @@ body{
     flex-direction: column;
 }
 
-header{
+header {
     background-color: #004d69;
     color: #ffffff;
     padding: 1rem 0;
 }
 
-footer{
+footer {
     background-color: #004d69;
     color: #ffffff;
     text-align: center;
@@ -22,28 +22,39 @@ footer{
 .dashboard-shell {
     display: grid;
     grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1200px)
-    minmax(0, 1fr);
+        minmax(0, 1fr) minmax(0, 1200px) minmax(0, 1fr);
     flex: 1;
 }
 
 .dashboard-content {
-  grid-column: 2;
-  width: 100%;
-  min-width: 0;
+    grid-column: 2;
+    width: 100%;
+    min-width: 0;
 }
 
-h2{
+h2 {
     margin-top: 1rem;
     border-bottom: 3px solid #ecb731;
 }
 
-.location{
+.location {
     max-width: 100%;
 }
 
-.chart{
+.chart {
     max-width: 100%;
-    max-height: 400px; /* Adjust the height as needed */
+    max-height: 400px;
+    /* Adjust the height as needed */
+}
+
+.bg-warning {
+    color: #000000;
+}
+
+.bg-success {
+    color: #000000;
+}
+
+.bg-danger {
+    color: #000000;
 }

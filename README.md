@@ -4,13 +4,12 @@ A Node.js and Express dashboard for monitoring ice and weather conditions at Dow
 
 ## Overview
 
-The dashboard combines the latest sensor summaries stored in Azure Cosmos DB with hourly historical aggregations stored in Azure Blob Storage. It presents each location's current safety status and readings, then displays trends for the previous hour in Chart.js charts.
+The dashboard reads current sensor summaries and historical aggregation records from Azure Cosmos DB. It presents each location's current safety status and readings, then displays trends for the hour ending at the newest stored reading in Chart.js charts.
 
 ### Technologies
 
 - Node.js and Express
 - Azure Cosmos DB
-- Azure Blob Storage
 - HTML, CSS, Bootstrap 5, and JavaScript
 - Chart.js
 - `dotenv`
@@ -20,7 +19,6 @@ The dashboard combines the latest sensor summaries stored in Azure Cosmos DB wit
 - Node.js 18 or later
 - npm
 - An Azure Cosmos DB account and database/container
-- An Azure Storage account and blob container
 - An Azure subscription for portal deployment
 
 ## Installation
@@ -45,8 +43,6 @@ The dashboard combines the latest sensor summaries stored in Azure Cosmos DB wit
    COSMOS_CONNECTION_STRING=<cosmos-db-primary-or-secondary-connection-string>
    COSMOS_DATABASE=<cosmos-database-name>
    COSMOS_CONTAINER=<cosmos-container-name>
-   AZURE_STORAGE_CONNECTION_STRING=<storage-account-connection-string>
-   AZURE_STORAGE_CONTAINER_NAME=<blob-container-name>
    ```
 
 4. Start the server:
@@ -70,11 +66,9 @@ npm run dev
 | `PORT` | Local HTTP port. Defaults to `3001`. Azure App Service supplies this value automatically. |
 | `COSMOS_CONNECTION_STRING` | Connection string for the Azure Cosmos DB account. |
 | `COSMOS_DATABASE` | Database containing the sensor readings. |
-| `COSMOS_CONTAINER` | Container containing the latest sensor readings. |
-| `AZURE_STORAGE_CONNECTION_STRING` | Azure Storage account connection string. |
-| `AZURE_STORAGE_CONTAINER_NAME` | Blob container containing the `aggregations/YYYY-MM-DD/HH-MM/` output files. |
+| `COSMOS_CONTAINER` | Container containing current and historical sensor readings. |
 
-The Cosmos container is queried for the latest three readings. The dashboard assigns these results in descending `_ts` order to Dow's Lake, Fifth Avenue, and the NAC. Historical aggregation blobs are scanned for the most recent hour.
+The Cosmos container is queried for the latest three readings. The dashboard assigns these results in descending `_ts` order to Dow's Lake, Fifth Avenue, and the NAC. Historical records are queried for the one-hour window ending at the newest `window_end` value in the container.
 
 ## API Endpoints
 
@@ -117,7 +111,7 @@ If Cosmos DB cannot be queried, the endpoint responds with HTTP `500`:
 
 ### `GET /api/historical-data`
 
-Reads newline-delimited JSON aggregation records from Azure Blob Storage for the previous hour. The response is sorted by `window_end` ascending.
+Queries Azure Cosmos DB for historical aggregation records in the one-hour window ending at the newest stored `window_end`. The response is sorted by `window_end` ascending.
 
 Example request:
 
@@ -142,11 +136,11 @@ Example response:
 ]
 ```
 
-If Blob Storage cannot be read or an aggregation file cannot be processed, the endpoint responds with HTTP `500`:
+If Cosmos DB cannot be queried, the endpoint responds with HTTP `500`:
 
 ```json
 {
-  "error": "Unable to load storage aggregations"
+  "error": "Unable to read historical data"
 }
 ```
 
@@ -183,18 +177,7 @@ Deploy and configure the dashboard in the Azure portal.
    - When deployment finishes, open **Data Explorer** and create a database and container for the sensor readings.
    - Open **Keys** and copy the **Primary or Secondary Connection String** for use as `COSMOS_CONNECTION_STRING`.
 
-3. **Create the Storage account**
-
-   - In the resource group, select **Create**.
-   - Search for **Storage account** and select **Create**.
-   - Choose the subscription and resource group.
-   - Enter a globally unique storage account name.
-   - Select a region and keep the default performance and redundancy settings unless your requirements differ.
-   - Select **Review + create**, then **Create**.
-   - Open the new storage account, select **Containers** under **Data storage**, and create the blob container used for aggregation files.
-   - Open **Access keys** and copy the storage account connection string for use as `AZURE_STORAGE_CONNECTION_STRING`.
-
-4. **Create the App Service app**
+3. **Create the App Service app**
 
    - In the resource group, select **Create**.
    - Search for **Web App** and select **Create**.
@@ -205,7 +188,7 @@ Deploy and configure the dashboard in the Azure portal.
    - Choose or create a Linux App Service plan.
    - Select **Review + create**, then **Create**.
 
-5. **Configure application settings**
+4. **Configure application settings**
 
    - Open the web app.
    - Under **Settings**, select **Environment variables**.
@@ -216,12 +199,10 @@ Deploy and configure the dashboard in the Azure portal.
    | `COSMOS_CONNECTION_STRING` | Cosmos DB account connection string |
    | `COSMOS_DATABASE` | Cosmos DB database name |
    | `COSMOS_CONTAINER` | Cosmos DB container name |
-   | `AZURE_STORAGE_CONNECTION_STRING` | Storage account connection string |
-   | `AZURE_STORAGE_CONTAINER_NAME` | Storage blob container name |
 
    - Apply the settings and allow the app to restart.
 
-6. **Configure the startup command**
+5. **Configure the startup command**
 
    - In the web app, open **Settings** > **Configuration**.
    - Open the **General settings** tab.
@@ -233,7 +214,7 @@ Deploy and configure the dashboard in the Azure portal.
 
    - Select **Save**.
 
-7. **Deploy the source code**
+6. **Deploy the source code**
 
    - In the web app, open **Deployment** > **Deployment Center**.
    - Set the source to **GitHub**.
@@ -247,19 +228,19 @@ Deploy and configure the dashboard in the Azure portal.
    - Open the most recent workflow run and confirm that the build and deployment jobs complete successfully.
    - Subsequent pushes to the selected branch automatically trigger a new deployment.
 
-8. **Open the dashboard**
+7. **Open the dashboard**
 
    - In the web app **Overview** page, select **Browse**.
    - The app is typically available at `https://<app-name>.azurewebsites.net`.
 
-Keep database and storage credentials in App Service application settings rather than source control. For production deployments, restrict public access and consider using managed identities or Azure Key Vault where appropriate.
+Keep database credentials in App Service application settings rather than source control. For production deployments, restrict public access and consider using managed identities or Azure Key Vault where appropriate.
 
 ## Troubleshooting
 
 ### Dashboard shows `Unavailable`
 
 - Confirm that the Express server is running.
-- Check the server logs for the Cosmos DB or Blob Storage error.
+- Check the server logs for the Cosmos DB error.
 - Verify all environment variables in `.env` or App Service application settings.
 - Confirm that the local IP or App Service networking rules allow access to the Azure resources.
 
@@ -271,10 +252,9 @@ Keep database and storage credentials in App Service application settings rather
 
 ### `/api/historical-data` returns HTTP 500 or an empty chart
 
-- Verify `AZURE_STORAGE_CONNECTION_STRING` and `AZURE_STORAGE_CONTAINER_NAME`.
-- Confirm that aggregation blobs follow the `aggregations/YYYY-MM-DD/HH-MM/` path pattern.
-- Verify that blobs contain newline-delimited JSON and that `window_end` is a valid date.
-- If the pipeline has been idle, no records may exist for the previous hour.
+- Verify the Cosmos DB connection string, database, and container settings.
+- Confirm that historical documents have valid `window_end` ISO timestamp values.
+- If the container has no historical documents, the endpoint returns an empty array.
 
 ### The server will not start
 
@@ -286,4 +266,4 @@ Keep database and storage credentials in App Service application settings rather
 ## AI Tools Used
 
 - **Tool:** GitHub Copilot
-- **Purpose:** Blob storage integration, Chart.js initial setup, and documentation
+- **Purpose:** Azure Cosmos DB integration, Chart.js initial setup, and documentation
