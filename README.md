@@ -1,4 +1,4 @@
-1. # Rideau Canal Sensor Dashboard
+# Rideau Canal Sensor Dashboard
 
 A Node.js and Express dashboard for monitoring ice and weather conditions at Dow's Lake, Fifth Avenue, and the NAC along the Rideau Canal.
 
