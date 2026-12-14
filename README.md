@@ -14,6 +14,16 @@ The dashboard reads current sensor summaries and historical aggregation records 
 - Chart.js
 - `dotenv`
 
+### Accessibility Features
+
+- Uses semantic headings, landmarks, and labeled sections to organize the dashboard.
+- Provides text-based `Safe`, `Caution`, and `Unsafe` safety statuses in addition to color.
+- Uses descriptive chart labels and native `<details>` and `<summary>` elements for historical data.
+- Provides accessible HTML tables with captions, units, column headers, and row headers.
+- Supports distinct chart line patterns and point styles so series are not identifiable by color alone.
+- Uses a concise live-region announcement for meaningful connection and sensor-status updates.
+- Includes high-contrast badge text and keeps historical table scrolling contained within narrow-screen layouts.
+
 ## Prerequisites
 
 - Node.js 18 or later
